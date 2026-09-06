@@ -3,122 +3,157 @@ Version: 2026.09.04
 
 This is a portable application. No installation or administrator privileges are required.
 
-======================================================================
+____________________________________
 SYSTEM REQUIREMENTS
-   Windows 10 19045.x or later (64-bit)
-   No installation required - fully portable
-   It will run on older Win 10 but no support will be given to versions lower than 19045.x.
 
-======================================================================
+Windows 10 19045.x or later (64-bit) is the supported floor.
+
+No installation is required - fully portable.
+
+The program is not blocked from launching on earlier builds and may run on
+older Windows 10 versions, but versions earlier than 19045.x are not
+supported. Dark mode will be problematic on older versions.
+
+____________________________________
 QUICK START
-   Run "Alarm Clock Launcher.exe" to start.
 
-======================================================================
-INSTALLATION, UPDATES & DOWNGRADES 
+Run "Alarm Clock Launcher.exe" to start Alarm Clock PowerPro.
 
-   TL;DR: EXIT the program, then EXTRACT the ZIP over the existing folder and REPLACE ALL existing files.
-      
-   Recommended update method
-		From the "?" menu choose update and then allow self update.
-		
-   This preserves your alarms and configuration because official ZIP releases
-   contain only the Default*.xml files. Existing Alarms.xml and Config.xml are
-   left untouched.
+____________________________________
+INSTALLATION
 
-   IMPORTANT:
-      Always exit the program before replacing files.
-      Updating while the program is running may leave EXE or DLL files only
-      partially replaced, preventing the program from starting.
+Alarm Clock PowerPro does not use a traditional installer.
 
-   Optional backup
-      /Data/Alarms/Alarms.xml
-      /Data/Config/Config.xml
+To install:
+1) Extract the official distribution ZIP.
+2) Place the resulting folder wherever you want the program to reside.
+3) Run "Alarm Clock Launcher.exe".
 
-      If you have added, removed, renamed, or modified files in /Media/, back up that folder before updating.
-      A normal unzip and overwrite restores the original Media files, replacing any
-			modified files that have the same filename.
+The entire program is self-contained in its folder.
 
-======================================================================
-CLEAN INSTALL - PRESERVE DATA
-   A clean install is normally unnecessary. Updating by extracting over an existing
-      installation is the recommended method.
-   
-   Perform a clean install only if you suspect program files have become damaged or
-      modified, or if you want a completely fresh copy of the application.
-   
-	If you have added, removed, renamed, or modified any files inside /Media/,
-   back up that folder before performing a clean install.
+____________________________________
+UPDATES
 
-   A clean install restores the original program files. Any changes you have made
-   inside the program folder (including custom media, renamed media files, or other
-   personal files) must be backed up manually if you wish to keep them.
+TL;DR: Use the 'Update' item from the '?' menu to get a clean update + minimal old data preserved (no logs, no backup, etc).
 
-   There are two ways to perform a clean install
-		A) use the migration EXE
-		B) manual copy all necessary files
-   
-   Using Alarm Clock Migration.exe
-      1) exit the program
-      2) rename your OLD install to something like 'Alarm Clock PowerPro.old' (any unique name works)
-      3) unzip the new install to the proper final desired location.
-      4) Drag the old installation folder onto 'Alarm Clock Migration.exe'.
-            The migration executable will copy only the known expected user data files from old to new.
-            The migration executable does not copy any additional media, logs, backups, or other user files.
-      5) After verifying everything works you can delete the old folder
-            
-   Manual clean install
-      1) Exit the program.
-      2) Back up these files from your OLD install:
-            /Data/Alarms/Alarms.xml
-            /Data/Config/Config.xml
-            /Data/State/State.xml + State_old.xml  (optional)
-            /Media/                                (if you have added custom media, renamed files, or edited files).
-      3) After confirming your backups are complete, archive or rename the existing 'Alarm Clock PowerPro' folder.
-      4) Extract a fresh copy of the official full (60MB+) ZIP package (not the small ~20MB patches).
-      5) Restore your backed-up files to their original locations:
-            /Data/Alarms/Alarms.xml
-            /Data/Config/Config.xml
-            /Data/State/State.xml + State_old.xml  (optional)
-            /Media/                                (only if you have added, renamed, replaced, or edited media files)
-      6) After verifying everything works you can delete the old folder
+Alarm Clock PowerPro includes a user-directed self-update system.
 
-   Your alarms and settings will be restored while all program files are
-   replaced with a clean copy. State files are optional. If omitted, they will be regenerated automatically over time.
-   If State.xml is not migrated, the 'First Run Introduction' will be shown again.
+The self-update is NOT automatic. The program does not silently download,
+install, or restart itself.
 
-   Alarm definitions reference media by filename. If a referenced file has been
-   removed, renamed, or not restored after a clean install, the affected alarms
-   will be flagged "Needs Review" until updated.
+When you choose to update, the update process downloads the requested
+version, unzips & stages the new installation, migrates the current user data,
+backs up and replaces the active installation, and restarts the program.
 
-======================================================================
+The update process is designed to provide the practical benefits of a
+clean program-file installation while preserving your alarms, settings,
+and application state.
+
+Only the known, expected six user-data files are migrated. Program files
+from the old installation are not copied into the new installation.
+
+This means an update does not carry forward:
+- old DLLs
+- obsolete or replaced program files
+- log files
+- temporary files
+- debugging files
+- old backups
+- miscellaneous files left in the installation folder
+- other unrecognized files
+
+The new installation starts from the files supplied by the new release.
+Only the required user data is brought forward.
+
+The previous installation is retained as a backup until the update has
+completed successfully.
+
+If the update cannot be completed successfully, the process is designed
+to leave the existing installation usable.
+
+IMPORTANT:
+The self-update is intentionally user initiated and user directed.
+No update is performed merely because a new version exists.
+
+____________________________________
+WHAT USER DATA IS PRESERVED
+
+The following files constitute the application's persistent user data:
+
+  /Data/Alarms/Alarms.xml
+  /Data/Alarms/ArchivedAlarms.xml
+  /Data/Config/Config.xml
+  /Data/State/State.xml
+  /Data/State/State_old.xml
+  /Data/License/License.lic
+
+These files are migrated during a self-update.
+
+Other files in the old installation are not assumed to be user data and
+are not migrated automatically.
+
+____________________________________
+SAMPLE ALARMS
+
+Sample alarms are distributed separately from the live alarm database.
+
+Example schedules are provided as standard iCalendar (.ics) files.
+
+This keeps example schedules separate from the user's actual Alarms.xml
+database and prevents sample alarms from being treated as part of the
+application's normal user data.
+
+Users may import an .ics sample when they want to experiment with or
+examine a particular schedule.
+
+Sample files are optional and are not required for normal operation.
+
+____________________________________
+MEDIA
+
+Alarm Clock PowerPro alarms reference media files by filename.
+
+The official program distribution contains the media supplied with the
+release. User-added or modified media is considered personal data and
+is not automatically assumed to be part of the program installation.
+
+If you have added, removed, renamed, replaced, or edited media files,
+preserve those files separately before performing a manual clean install.
+
+Using the update routine from the menu does not overwrite media.
+The belief that a user can normalize volume, trim, or otherwise modify the media is held foremost.
+Only new media is added during an update.
+
+____________________________________
 LICENSE
-   Free for personal / 3-device use.
-   Full License                  /LICENSE.txt
-   For Third-Party assets see    /NOTICE.txt
 
-======================================================================
+Free for personal / 3-device use.
+
+Full License:              /LICENSE.txt
+Third-Party Assets:        /NOTICE.txt
+
+____________________________________
 PORTABLE
-    No installation required.
-    No writes to AppData.
-    No registry writes unless explicitly enabled.
-	No scheduled task entries unless explicitly enabled.
-    No Visual C++ Redistributable required.
-	No .NET installation required.
-    Move or copy the entire folder to relocate the program.
 
-======================================================================
+No installation required.
+No AppData.
+No registry writes unless explicitly enabled.
+No Visual C++ Redistributable required.
+
+Move or copy the entire program folder to relocate the application.
+
+____________________________________
 MULTIPLE VERSIONS
 
-   Multiple versions may be stored on the same computer.
+Multiple versions may be stored on the same computer.
 
-   Only one instance of Alarm Clock PowerPro may run at a time. Launching a
-   second copy will activate the existing instance instead.
+One version can run multiple data directories using the -datadir:"<directory>" command line. 
+Be sure to close all copies before updating.
 
-   This behavior may change in a future release.
-	
-======================================================================
+____________________________________
 DOCUMENTATION
-   Features:               /Docs/Features.txt
-   Version Notes:          /Docs/Version.txt
-   Developer Notes:        /Docs/Dev notes.txt
-   Third-Party Licenses:   /NOTICE.txt
+
+Features:                   /Docs/Features.txt
+Version ("patch") Notes:    /Docs/Version.txt
+Developer Notes:            /Docs/Dev notes.txt
+Third-Party Licenses:       /NOTICE.txt
