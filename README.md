@@ -1,5 +1,5 @@
 Alarm Clock PowerPro - Professional Portable Alarm / Timer / Scheduling Software
-Version: 2026.07.30
+Version: 2026.09.04
 
 This is a portable application. No installation or administrator privileges are required.
 
@@ -19,10 +19,8 @@ INSTALLATION, UPDATES & DOWNGRADES
    TL;DR: EXIT the program, then EXTRACT the ZIP over the existing folder and REPLACE ALL existing files.
       
    Recommended update method
-      1) Exit the program.
-      2) Extract the official ZIP over the existing folder.
-      3) Replace all existing files when prompted.
-
+		From the "?" menu choose update and then allow self update.
+		
    This preserves your alarms and configuration because official ZIP releases
    contain only the Default*.xml files. Existing Alarms.xml and Config.xml are
    left untouched.
@@ -101,9 +99,11 @@ LICENSE
 ======================================================================
 PORTABLE
     No installation required.
-    No AppData.
+    No writes to AppData.
     No registry writes unless explicitly enabled.
+	No scheduled task entries unless explicitly enabled.
     No Visual C++ Redistributable required.
+	No .NET installation required.
     Move or copy the entire folder to relocate the program.
 
 ======================================================================
